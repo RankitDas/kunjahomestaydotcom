@@ -2316,3 +2316,16 @@ h1, h2, h3, h4, .font-serif {
   background: var(--color-terracotta);
   transform: translateY(-2px);
 }
+
+
+/* Kazequill Header Brand Font (with rural-Indian Yatra One & Cormorant Garamond fallback) */
+@font-face {
+  font-family: 'Kazequill';
+  src: local('Kazequill'), url('fonts/Kazequill.woff2') format('woff2'), url('fonts/Kazequill.ttf') format('truetype');
+  font-display: swap;
+}
+.site-logo .brand-title {
+  font-family: 'Kazequill', 'Yatra One', 'Cormorant Garamond', serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
