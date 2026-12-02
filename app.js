@@ -547,7 +547,12 @@ function renderRooms() {
     return;
   }
 
-  container.innerHTML = roomsToRender.map(room => `
+  container.innerHTML = roomsToRender.map(room => {
+    const isFamily = (room.occupancyTag || "").toLowerCase().includes("family");
+    const defaultCap = isFamily ? 4 : 2;
+    const buildingName = (room.id || "").startsWith("kbh") ? "KUNJA BATI HOMESTAY" : "KUNJA HOMESTAY";
+    const bookingUrl = `booking.html?room=${encodeURIComponent(room.name)}&building=${encodeURIComponent(buildingName)}&capacity=${defaultCap}`;
+    return `
     <article class="room-card" id="room-${room.id}">
       <div class="room-carousel" data-room-id="${room.id}">
         <span class="room-occupancy-badge">👥 ${room.occupancyTag}</span>
@@ -562,6 +567,7 @@ function renderRooms() {
         </div>
       </div>
       <div class="room-body">
+        <div class="room-parking-badge">🚗 Free Private Parking Inside Premises</div>
         <h3 class="room-title">${room.name}</h3>
         ${room.nightlyPrice ? `
           <div class="room-price-row">
@@ -570,12 +576,24 @@ function renderRooms() {
           </div>
         ` : ''}
         <p class="room-desc">${room.description}</p>
+        <div class="room-amenities-grid" aria-label="Room Amenities">
+          <div class="room-amenity-item">📶 Free Wi-Fi</div>
+          <div class="room-amenity-item">💧 Bottled Water</div>
+          <div class="room-amenity-item">🫖 Electric Kettle</div>
+          <div class="room-amenity-item">🛁 Towel</div>
+          <div class="room-amenity-item">🚿 Geyser</div>
+          <div class="room-amenity-item">❄️ AC</div>
+          <div class="room-amenity-item">📺 TV</div>
+          <div class="room-amenity-item">🧼 Hand Wash</div>
+        </div>
         <ul class="room-highlights-list">
           ${room.highlights.map(h => `<li class="room-highlight-pill">✓ ${h}</li>`).join("")}
         </ul>
+        <a href="${bookingUrl}" class="btn-book-room">Select Room / Book Now →</a>
       </div>
     </article>
-  `).join("");
+  `;
+  }).join("");
 }
 
 // Room Photo Cycler
