@@ -44,7 +44,8 @@
       "enableGuestReviewSubmission": true
     },
     "offersFoodingAndLodging": true,
-    "foodingAndLodgingTagline": "Offers Fooding & Lodging — Authentic Home-Cooked Bengali Meals & Peaceful Homestay Rooms"
+    "foodingAndLodgingTagline": "Offers Fooding & Lodging — Authentic Home-Cooked Bengali Meals & Peaceful Homestay Rooms",
+    "globalSoldOut": false
   },
   "contact": {
     "phoneDisplay": "+91 90646 29141",
@@ -334,7 +335,11 @@
             "images/kunja_bati_homestay/room-a/kbh-room-a-04.jpg",
             "images/kunja_bati_homestay/room-a/kbh-room-a-05.jpg",
             "images/kunja_bati_homestay/room-a/kbh-room-a-06.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2500 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         },
         {
           "id": "kbh-room-c",
@@ -356,7 +361,11 @@
             "images/kunja_bati_homestay/room-c/kbh-room-c-04.jpg",
             "images/kunja_bati_homestay/room-c/kbh-room-c-05.jpg",
             "images/kunja_bati_homestay/room-c/kbh-room-c-06.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2500 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         },
         {
           "id": "kbh-room-b",
@@ -379,7 +388,11 @@
             "images/kunja_bati_homestay/room-b/kbh-room-b-05.jpg",
             "images/kunja_bati_homestay/room-b/kbh-room-b-06.jpg",
             "images/kunja_bati_homestay/room-b/kbh-room-b-07.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2800 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         },
         {
           "id": "kbh-room-d",
@@ -402,7 +415,11 @@
             "images/kunja_bati_homestay/room-d/kbh-room-d-05.jpg",
             "images/kunja_bati_homestay/room-d/kbh-room-d-06.jpg",
             "images/kunja_bati_homestay/room-d/kbh-room-d-07.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2800 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         },
         {
           "id": "kbh-room-e",
@@ -425,7 +442,11 @@
             "images/kunja_bati_homestay/room-e/kbh-room-e-05.jpg",
             "images/kunja_bati_homestay/room-e/kbh-room-e-06.jpg",
             "images/kunja_bati_homestay/room-e/kbh-room-e-07.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2500 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         }
       ]
     },
@@ -455,7 +476,11 @@
             "images/kunja_homestay/room-a1/kh-room-a1-03.jpg",
             "images/kunja_homestay/room-a1/kh-room-a1-04.jpg",
             "images/kunja_homestay/room-a1/kh-room-a1-05.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2800 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         },
         {
           "id": "kh-room-5",
@@ -476,7 +501,11 @@
             "images/kunja_homestay/room-5/kh-room-5-03.jpg",
             "images/kunja_homestay/room-5/kh-room-5-04.jpg",
             "images/kunja_homestay/room-5/kh-room-5-05.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2500 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         },
         {
           "id": "kh-room-2",
@@ -497,7 +526,11 @@
             "images/kunja_homestay/room-2/kh-room-2-03.jpg",
             "images/kunja_homestay/room-2/kh-room-2-04.jpg",
             "images/kunja_homestay/room-2/kh-room-2-05.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2400 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         },
         {
           "id": "kh-room-a3",
@@ -515,7 +548,11 @@
           "images": [
             "images/kunja_homestay/room-a3/kh-room-a3-01.jpg",
             "images/kunja_homestay/room-a3/kh-room-a3-02.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2600 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         },
         {
           "id": "kh-room-1",
@@ -533,7 +570,11 @@
           "images": [
             "images/kunja_homestay/room-1/kh-room-1-01.jpg",
             "images/kunja_homestay/room-1/kh-room-1-02.jpg"
-          ]
+          ],
+          "lodgingPrice": "₹2400 / night",
+          "foodingLodgingPrice": "₹3200 / night (All-Inclusive)",
+          "priceBreakdown": "Base room tariff includes accommodation for default occupancy. Fooding + Lodging includes morning tea, breakfast, Bengali thali lunch & dinner. Extra person charges apply above default capacity.",
+          "soldOut": false
         }
       ]
     }

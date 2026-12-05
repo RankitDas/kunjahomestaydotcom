@@ -304,6 +304,7 @@ async function fetchKunjaDataAndInit() {
   initHeroSlideshow();
 
   // Render Two Properties & Rooms
+  initStayPicker();
   renderPropertiesShowcase();
   renderRooms();
   initAutoRoomSlideshows();
@@ -529,7 +530,75 @@ function getAllRooms() {
   return kunjaData.rooms || [];
 }
 
-// Render Rooms & Spaces Filtered by Active Property
+// Interactive Stay Picker & Instant Room Filters
+let stayPickerState = {
+  checkIn: "",
+  checkOut: "",
+  adults: 2,
+  children: 0,
+  capacity: "all",
+  availability: "all"
+};
+
+function initStayPicker() {
+  const ci = document.getElementById("spCheckIn");
+  const co = document.getElementById("spCheckOut");
+  if (!ci || !co) return;
+  const today = new Date().toISOString().split("T")[0];
+  ci.min = today;
+  co.min = today;
+}
+
+window.stepStayGuests = function(type, delta) {
+  if (type === "adults") {
+    stayPickerState.adults = Math.min(8, Math.max(1, stayPickerState.adults + delta));
+    const el = document.getElementById("spAdultsCount");
+    if (el) el.textContent = stayPickerState.adults;
+  } else {
+    stayPickerState.children = Math.min(6, Math.max(0, stayPickerState.children + delta));
+    const el = document.getElementById("spChildrenCount");
+    if (el) el.textContent = stayPickerState.children;
+  }
+  const total = stayPickerState.adults + stayPickerState.children;
+  const notice = document.getElementById("spExtraGuestNotice");
+  const disp = document.getElementById("spTotalGuestsDisplay");
+  if (disp) disp.textContent = total;
+  if (notice) notice.style.display = (total > 2) ? "block" : "none";
+  renderRooms();
+  initAutoRoomSlideshows();
+};
+
+window.onStayPickerChange = function() {
+  const ci = document.getElementById("spCheckIn");
+  const co = document.getElementById("spCheckOut");
+  if (ci && co) {
+    stayPickerState.checkIn = ci.value;
+    if (ci.value) {
+      const nextDay = new Date(ci.value);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const minOut = nextDay.toISOString().split("T")[0];
+      co.min = minOut;
+      if (co.value && co.value < minOut) co.value = minOut;
+    }
+    stayPickerState.checkOut = co.value;
+  }
+  renderRooms();
+};
+
+window.onStayPickerWingChange = function(wing) {
+  window.selectProperty(wing);
+};
+
+window.onStayPickerFilterChange = function() {
+  const capEl = document.getElementById("spCapacityFilter");
+  const availEl = document.getElementById("spAvailFilter");
+  stayPickerState.capacity = capEl ? capEl.value : "all";
+  stayPickerState.availability = availEl ? availEl.value : "all";
+  renderRooms();
+  initAutoRoomSlideshows();
+};
+
+// Render Rooms & Spaces Filtered by Active Property & Stay Picker
 function renderRooms() {
   const container = document.getElementById("roomsContainer");
   if (!container) return;
@@ -542,8 +611,24 @@ function renderRooms() {
     roomsToRender = foundProp && foundProp.rooms ? foundProp.rooms : [];
   }
 
+  const globalSoldOut = !!(kunjaData.siteConfig && kunjaData.siteConfig.globalSoldOut);
+
+  // Apply Stay Picker filters
+  roomsToRender = roomsToRender.filter(room => {
+    const isFamily = (room.occupancyTag || "").toLowerCase().includes("family");
+    const defaultCap = isFamily ? 4 : 2;
+    if (stayPickerState.capacity !== "all" && String(defaultCap) !== stayPickerState.capacity) {
+      return false;
+    }
+    const isSoldOut = globalSoldOut || !!room.soldOut;
+    if (stayPickerState.availability === "available" && isSoldOut) {
+      return false;
+    }
+    return true;
+  });
+
   if (roomsToRender.length === 0) {
-    container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; color: var(--color-text-muted);">No room suites currently listed in this section.</div>`;
+    container.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; color: var(--color-text-muted);">No room suites match your selected filters. Try selecting "All Capacities" or "All Rooms".</div>`;
     return;
   }
 
@@ -551,14 +636,19 @@ function renderRooms() {
     const isFamily = (room.occupancyTag || "").toLowerCase().includes("family");
     const defaultCap = isFamily ? 4 : 2;
     const buildingName = (room.id || "").startsWith("kbh") ? "KUNJA BATI HOMESTAY" : "KUNJA HOMESTAY";
-    const bookingUrl = `booking.html?room=${encodeURIComponent(room.name)}&building=${encodeURIComponent(buildingName)}&capacity=${defaultCap}`;
+    const isSoldOut = globalSoldOut || !!room.soldOut;
+    const bookingUrl = `booking.html?room=${encodeURIComponent(room.name)}&building=${encodeURIComponent(buildingName)}&capacity=${defaultCap}&adults=${stayPickerState.adults}&children=${stayPickerState.children}&checkin=${encodeURIComponent(stayPickerState.checkIn)}&checkout=${encodeURIComponent(stayPickerState.checkOut)}`;
+    const lodgingPrice = room.lodgingPrice || room.nightlyPrice || "";
+    const foodingPrice = room.foodingLodgingPrice || "";
+
     return `
     <article class="room-card" id="room-${room.id}">
       <div class="room-carousel" data-room-id="${room.id}">
         <span class="room-occupancy-badge">👥 ${room.occupancyTag}</span>
+        ${isSoldOut ? `<span class="room-soldout-badge">🚫 SOLD OUT</span>` : ''}
         ${room.images.map((img, idx) => `
           <div class="room-slide-frame ${idx === 0 ? 'active' : ''}" onclick="openImageInLightbox('${img}', '${room.name}', '${room.name} — Kunja Homestay Bolpur')">
-            <img src="${img}" alt="${room.name} interior view ${idx + 1} at Kunja Homestay Bolpur Santiniketan" loading="lazy">
+            <img src="${img}" alt="${room.name} interior view ${idx + 1} at Kunja Homestay Bolpur Santiniketan" loading="lazy" decoding="async">
           </div>
         `).join("")}
         <div class="room-carousel-nav">
@@ -567,14 +657,15 @@ function renderRooms() {
         </div>
       </div>
       <div class="room-body">
-        <div class="room-parking-badge">🚗 Free Private Parking Inside Premises</div>
+        <div class="room-parking-badge">🚗 Free Secure Parking Inside Premises</div>
         <h3 class="room-title">${room.name}</h3>
-        ${room.nightlyPrice ? `
-          <div class="room-price-row">
-            <span class="room-nightly-price">${room.nightlyPrice}</span>
-            ${room.seasonLabel ? `<span class="room-season-badge">${room.seasonLabel}</span>` : ''}
+        ${(lodgingPrice || foodingPrice) ? `
+          <div class="room-price-row" style="flex-direction: column; align-items: flex-start; gap: 0.25rem;">
+            ${lodgingPrice ? `<div><span style="font-size:0.78rem; color:var(--color-text-muted); font-weight:600;">🛏️ Lodging Only:</span> <span class="room-nightly-price">${lodgingPrice}</span></div>` : ''}
+            ${foodingPrice ? `<div><span style="font-size:0.78rem; color:var(--color-text-muted); font-weight:600;">🍲 Fooding + Lodging:</span> <span class="room-nightly-price" style="color:var(--color-forest);">${foodingPrice}</span></div>` : ''}
           </div>
         ` : ''}
+        ${room.priceBreakdown ? `<p style="font-size: 0.78rem; color: var(--color-text-muted); background: #FAF7F2; padding: 0.45rem 0.65rem; border-radius: 6px; border: 1px solid var(--color-border); margin: 0.45rem 0 0.65rem;">${room.priceBreakdown}</p>` : ''}
         <p class="room-desc">${room.description}</p>
         <div class="room-amenities-grid" aria-label="Room Amenities">
           <div class="room-amenity-item">📶 Free Wi-Fi</div>
@@ -589,7 +680,10 @@ function renderRooms() {
         <ul class="room-highlights-list">
           ${room.highlights.map(h => `<li class="room-highlight-pill">✓ ${h}</li>`).join("")}
         </ul>
-        <a href="${bookingUrl}" class="btn-book-room">Select Room / Book Now →</a>
+        ${isSoldOut
+          ? `<button type="button" class="btn-book-room" disabled style="opacity:0.55; cursor:not-allowed; background:#6B7280;">🚫 Currently Sold Out</button>`
+          : `<a href="${bookingUrl}" class="btn-book-room">Select Room / Book Now →</a>`
+        }
       </div>
     </article>
   `;

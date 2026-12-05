@@ -960,6 +960,7 @@
       <button class="tab-btn" onclick="switchTab('notice')">📢 Notice System</button>
       <button class="tab-btn" onclick="switchTab('hero')">🌟 Hero Showcase</button>
       <button class="tab-btn" onclick="switchTab('properties')">🏡 2 Properties & Rooms</button>
+      <button class="tab-btn" onclick="switchTab('bookings')">📋 Guest Bookings</button>
       <button class="tab-btn" onclick="switchTab('certificate')">🏅 Govt. Certificate</button>
       <button class="tab-btn" onclick="switchTab('reviews')">💬 Reviews & Google Rating</button>
       <button class="tab-btn" onclick="switchTab('gallery')">🖼️ Photos & Gallery</button>
@@ -1138,6 +1139,37 @@
         </div>
 
         <div id="propertiesManagerList"></div>
+      </div>
+
+      <!-- Global Sold-Out Master Switch -->
+      <div class="dash-card" style="border-left: 4px solid #DC2626;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <h3 class="card-title" style="margin-bottom:0.25rem;">🚫 Master Sold-Out Control</h3>
+            <p class="card-desc" style="margin-bottom:0;">Mark the entire property / all rooms as Sold Out on the public website.</p>
+          </div>
+          <label class="switch-label" style="margin-bottom:0;">
+            <input type="checkbox" id="globalSoldOutToggle" class="switch-input" onchange="toggleGlobalSoldOut(this.checked)">
+            <span style="font-weight:700; color:#DC2626;">Mark All Rooms Sold Out</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: Guest Bookings & Confirmations -->
+    <section class="tab-content" id="tab-bookings" style="display: none;">
+      <div class="dash-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <h2 class="card-title">📋 Guest Bookings &amp; Confirmations</h2>
+            <p class="card-desc" style="margin-bottom:0;">Review incoming guest bookings, confirm payment status (PAID / WILL BE PAID ON SPOT), and export .txt records.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="loadBookingsAdmin()">🔄 Refresh</button>
+            <a href="api/bookings.php?action=export_txt" class="btn btn-forest" style="text-decoration:none;">⬇ Export All Confirmed (.txt)</a>
+          </div>
+        </div>
+        <div id="bookingsAdminList" class="item-list"></div>
       </div>
     </section>
 
@@ -1538,6 +1570,6 @@
   <div class="toast" id="adminToast">Action completed successfully</div>
 
   <!-- Admin JavaScript -->
-  <script src="admin.js?v=20261126b"></script>
+  <script src="admin.js?v=20261206a"></script>
 </body>
 </html>

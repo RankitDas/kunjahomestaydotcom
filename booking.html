@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book Your Stay — Kunja Homestay, Bolpur Santiniketan</title>
   <meta name="description" content="Complete your room booking at Kunja Homestay, Bolpur, Santiniketan. Choose your meal plan, review house rules, and confirm via WhatsApp.">
+  <link rel="canonical" href="https://kunjahomestay.com/booking.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203b">
+  <link rel="stylesheet" href="style.css?v=20261206a">
   <style>
     .booking-page-main {
       padding: 2.5rem 0 4.5rem;
@@ -30,7 +31,7 @@
       border-left: 4px solid var(--color-terracotta);
       border-radius: 12px;
       padding: 1.15rem 1.35rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -86,10 +87,10 @@
       border: 1px solid #FDBA74;
       color: #9A3412;
     }
-    .bk-alert-info {
-      background: #ECFDF5;
-      border: 1px solid #A7F3D0;
-      color: #065F46;
+    .bk-alert-danger {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
     }
     .meal-plan-grid {
       display: grid;
@@ -105,6 +106,7 @@
     .meal-option-card {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.65rem;
       padding: 0.9rem 1.1rem;
       border: 1.5px solid #DDD3C3;
@@ -124,6 +126,16 @@
       height: 18px;
       accent-color: var(--color-terracotta);
       cursor: pointer;
+    }
+    .price-breakdown-box {
+      background: #F9F5EE;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
+      color: var(--color-text-main);
+      margin-bottom: 0.75rem;
+      line-height: 1.55;
     }
     .tc-box {
       background: #FAF7F2;
@@ -237,7 +249,10 @@
         <span class="brand-title" style="font-weight: 700; white-space: nowrap;">KUNJA HOMESTAY</span>
         <span class="brand-subtitle">HOMESTAY • BOLPUR, SANTINIKETAN</span>
       </a>
-      <a href="index.html#spaces" class="btn btn-outline" style="padding: 0.45rem 1rem; font-size: 0.85rem;">← Back to Rooms</a>
+      <div style="display:flex; gap:0.75rem; align-items:center;">
+        <a href="fooding.html" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">🍲 Fooding</a>
+        <a href="index.html#spaces" class="btn btn-outline" style="padding: 0.45rem 1rem; font-size: 0.85rem;">← Back to Rooms</a>
+      </div>
     </div>
   </header>
 
@@ -251,29 +266,52 @@
             <h1 style="font-family: var(--font-serif); font-size: 1.85rem; color: var(--color-forest); margin: 0.15rem 0 0;" id="bkRoomName">Selected Room</h1>
           </div>
           <div style="text-align: right;">
-            <span class="room-parking-badge" style="margin-bottom: 4px;">🚗 Free Private Parking Inside Premises</span>
+            <span class="room-parking-badge" style="margin-bottom: 4px;">🚗 Free Secure Parking Inside Premises</span>
             <div style="font-size: 0.82rem; font-weight: 600; color: var(--color-text-muted);">
               Default Capacity: <strong id="bkDefaultCapText">2 Persons</strong>
             </div>
           </div>
         </div>
 
+        <!-- Sold Out Guard Alert -->
+        <div id="bkSoldOutBanner" class="bk-alert-box bk-alert-danger">
+          🚫 This room is currently marked <strong>Sold Out</strong>. Please return to the rooms page to select an available room or contact us on WhatsApp.
+        </div>
+
         <form id="bookingForm" onsubmit="return false;">
-          <!-- 2. Guest Full Name & 3. Number of People Staying -->
+          <!-- 2. Guest Full Name & Phone Number -->
           <div class="booking-form-grid">
             <div>
               <label class="bk-label" for="bkGuestName">Guest Full Name *</label>
               <input type="text" id="bkGuestName" class="bk-input" placeholder="e.g. Subhojit Sen" required oninput="validateBookingForm()">
             </div>
             <div>
-              <label class="bk-label" for="bkGuestCount">Number of People Staying *</label>
-              <select id="bkGuestCount" class="bk-input" onchange="handleGuestCountChange()">
-                <option value="1">1 Person (Solo Stay)</option>
-                <option value="2" selected>2 Persons</option>
-                <option value="3">3 Persons</option>
-                <option value="4">4 Persons</option>
-                <option value="5">5 Persons</option>
-                <option value="6">6 Persons</option>
+              <label class="bk-label" for="bkGuestPhone">Guest Phone / WhatsApp Number *</label>
+              <input type="tel" id="bkGuestPhone" class="bk-input" placeholder="e.g. +91 90646 29141" required oninput="validateBookingForm()">
+            </div>
+          </div>
+
+          <!-- 3. Adults & Children -->
+          <div class="booking-form-grid">
+            <div>
+              <label class="bk-label" for="bkAdultsCount">Adults *</label>
+              <select id="bkAdultsCount" class="bk-input" onchange="handleGuestCountChange()">
+                <option value="1">1 Adult</option>
+                <option value="2" selected>2 Adults</option>
+                <option value="3">3 Adults</option>
+                <option value="4">4 Adults</option>
+                <option value="5">5 Adults</option>
+                <option value="6">6 Adults</option>
+              </select>
+            </div>
+            <div>
+              <label class="bk-label" for="bkChildrenCount">Children</label>
+              <select id="bkChildrenCount" class="bk-input" onchange="handleGuestCountChange()">
+                <option value="0" selected>0 Children</option>
+                <option value="1">1 Child</option>
+                <option value="2">2 Children</option>
+                <option value="3">3 Children</option>
+                <option value="4">4 Children</option>
               </select>
             </div>
           </div>
@@ -301,18 +339,28 @@
             </div>
           </div>
 
-          <!-- 5. Meal Plan Checkboxes (Mutually Exclusive) -->
+          <!-- 5. Meal Plan Checkboxes (Mutually Exclusive) + Dynamic Price Breakdown -->
           <div style="margin-bottom: 1.25rem;">
             <label class="bk-label">Select Meal Plan *</label>
             <div class="meal-plan-grid">
               <label class="meal-option-card" id="mealCardLodging">
-                <input type="checkbox" id="mealLodgingOnly" onchange="selectMealPlan('Lodging Only')">
-                <span>🛏️ Lodging Only</span>
+                <div style="display:flex; align-items:center; gap:0.6rem;">
+                  <input type="checkbox" id="mealLodgingOnly" onchange="selectMealPlan('Lodging Only')">
+                  <span>🛏️ Lodging Only</span>
+                </div>
+                <span id="bkLodgingPriceTag" style="font-size:0.85rem; color:var(--color-terracotta); font-weight:700;"></span>
               </label>
               <label class="meal-option-card selected" id="mealCardFooding">
-                <input type="checkbox" id="mealFoodingLodging" checked onchange="selectMealPlan('Fooding + Lodging')">
-                <span>🍲 Fooding + Lodging</span>
+                <div style="display:flex; align-items:center; gap:0.6rem;">
+                  <input type="checkbox" id="mealFoodingLodging" checked onchange="selectMealPlan('Fooding + Lodging')">
+                  <span>🍲 Fooding + Lodging</span>
+                </div>
+                <span id="bkFoodingPriceTag" style="font-size:0.85rem; color:var(--color-terracotta); font-weight:700;"></span>
               </label>
+            </div>
+            <div class="price-breakdown-box" id="bkPriceBreakdownBox" style="display:none;">
+              <strong>📋 Tariff &amp; Inclusions Breakdown:</strong>
+              <div id="bkPriceBreakdownText" style="margin-top:4px; color:var(--color-text-muted);"></div>
             </div>
             <div style="font-size: 0.84rem; color: #9A3412; background: #FFF7ED; padding: 0.55rem 0.85rem; border-radius: 8px; border: 1px solid #FDBA74;">
               💡 Tip: Select <strong>Fooding + Lodging</strong> to save more and get a better overall package price!
@@ -325,9 +373,9 @@
             <ol class="tc-list">
               <li><strong>Unmarried couples are not allowed.</strong></li>
               <li><strong>Single guest policy:</strong> If a single person is staying alone, they must provide <strong>one additional emergency contact number</strong> at the time of booking.</li>
-              <li><strong>Pets are not allowed</strong> on the homestay premises.</li>
+              <li><strong>Pets policy:</strong> <strong>Pets are not allowed inside the rooms or inside the homestay building.</strong></li>
               <li><strong>Intoxication policy:</strong> Any type of intoxication (alcohol, smoking, drinking) is strictly prohibited outside the room, in the open garden/lawn, or near the fireplace area.</li>
-              <li><strong>No self-cooking:</strong> Guests are not permitted to cook their own food on the property.</li>
+              <li><strong>No self-cooking:</strong> Guests are not permitted to cook their own food on the premises.</li>
             </ol>
           </div>
 
@@ -336,25 +384,23 @@
             <span>I have read and agree to all Terms &amp; Conditions of Kunja Homestay.</span>
           </label>
 
-          <!-- 7. Payment Options -> Direct WhatsApp -->
+          <!-- 7. Payment Options -> Log to Backend + Direct WhatsApp -->
           <div class="payment-actions-row">
-            <button type="button" id="btnPayNow" class="btn-pay-action btn-pay-now" disabled onclick="openQrPaymentPanel()">
+            <button type="button" id="btnPayNow" class="btn-pay-action btn-pay-now" disabled onclick="handlePayNowClick()">
               💳 Pay Now (Advance via QR)
             </button>
-            <button type="button" id="btnPayOnSpot" class="btn-pay-action btn-pay-spot" disabled onclick="sendWhatsAppBooking('spot')">
+            <button type="button" id="btnPayOnSpot" class="btn-pay-action btn-pay-spot" disabled onclick="handlePayOnSpotClick()">
               🏡 Pay on Spot (At Homestay)
             </button>
           </div>
 
-          <!-- QR Payment Panel -->
+          <!-- Gated QR Payment Panel (QR image is injected ONLY after Pay Now click) -->
           <div id="qrPaymentPanel" class="qr-payment-panel">
             <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-forest); margin-bottom: 0.35rem;">Scan UPI QR for Advance Payment</h3>
-            <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1rem;">Scan with Google Pay, PhonePe, Paytm, or any UPI app (UPI ID: <strong>9064629141@upi</strong>)</p>
-            <div style="background: #FFF; display: inline-block; padding: 12px; border-radius: 12px; border: 1px solid var(--color-border); margin-bottom: 1rem;">
-              <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3D9064629141%40upi%26pn%3DKunja%2520Homestay%26cu%3DINR" alt="Kunja Homestay UPI QR Code" width="200" height="200" style="display: block;">
-            </div>
+            <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1rem;">Scan with Google Pay, PhonePe, Paytm, or any UPI app</p>
+            <div id="gatedQrImageSlot" style="background: #FFF; display: inline-block; padding: 12px; border-radius: 12px; border: 1px solid var(--color-border); margin-bottom: 1rem;"></div>
             <div>
-              <button type="button" class="btn-pay-action btn-pay-now" style="width: 100%; max-width: 420px;" onclick="sendWhatsAppBooking('now')">
+              <button type="button" class="btn-pay-action btn-pay-now" style="width: 100%; max-width: 440px;" onclick="openWhatsAppWithBooking('now')">
                 📲 Send Booking &amp; Payment Screenshot on WhatsApp →
               </button>
             </div>
@@ -368,8 +414,9 @@
     const HOMESTAY_WHATSAPP = "919064629141";
     let defaultCapacity = 2;
     let selectedMealPlan = "Fooding + Lodging";
+    let isRoomSoldOut = false;
 
-    document.addEventListener("DOMContentLoaded", () => {
+    document.addEventListener("DOMContentLoaded", async () => {
       const params = new URLSearchParams(window.location.search);
       const room = params.get("room") || "Homestay Suite";
       const building = params.get("building") || "KUNJA HOMESTAY";
@@ -380,24 +427,58 @@
       document.getElementById("bkBuildingName").textContent = building;
       document.getElementById("bkDefaultCapText").textContent = `${defaultCapacity} Persons`;
 
-      const guestSelect = document.getElementById("bkGuestCount");
-      guestSelect.value = String(defaultCapacity);
+      // Pre-fill from Stay Picker URL params if provided
+      const pAdults = parseInt(params.get("adults") || String(defaultCapacity), 10);
+      const pChildren = parseInt(params.get("children") || "0", 10);
+      const pCheckIn = params.get("checkin") || "";
+      const pCheckOut = params.get("checkout") || "";
 
-      // Set min dates to today
+      document.getElementById("bkAdultsCount").value = String(Math.min(6, Math.max(1, pAdults)));
+      document.getElementById("bkChildrenCount").value = String(Math.min(4, Math.max(0, pChildren)));
+
       const today = new Date().toISOString().split("T")[0];
       document.getElementById("bkCheckIn").min = today;
       document.getElementById("bkCheckOut").min = today;
+      if (pCheckIn) document.getElementById("bkCheckIn").value = pCheckIn;
+      if (pCheckOut) document.getElementById("bkCheckOut").value = pCheckOut;
+
+      // Load kunjaData.json to check Sold-Out status & dual pricing
+      try {
+        const res = await fetch(`kunjaData.json?v=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const globalSoldOut = !!(data.siteConfig && data.siteConfig.globalSoldOut);
+          let matchedRoom = null;
+          (data.properties || []).forEach(p => {
+            (p.rooms || []).forEach(r => {
+              if (r.name === room) matchedRoom = r;
+            });
+          });
+          if (globalSoldOut || (matchedRoom && matchedRoom.soldOut)) {
+            isRoomSoldOut = true;
+            document.getElementById("bkSoldOutBanner").style.display = "block";
+          }
+          if (matchedRoom) {
+            if (matchedRoom.lodgingPrice) document.getElementById("bkLodgingPriceTag").textContent = matchedRoom.lodgingPrice;
+            if (matchedRoom.foodingLodgingPrice) document.getElementById("bkFoodingPriceTag").textContent = matchedRoom.foodingLodgingPrice;
+            if (matchedRoom.priceBreakdown) {
+              document.getElementById("bkPriceBreakdownText").textContent = matchedRoom.priceBreakdown;
+              document.getElementById("bkPriceBreakdownBox").style.display = "block";
+            }
+          }
+        }
+      } catch (e) {}
 
       handleGuestCountChange();
     });
 
     function handleGuestCountChange() {
-      const count = parseInt(document.getElementById("bkGuestCount").value, 10) || defaultCapacity;
-      const emergencyWrap = document.getElementById("bkEmergencyWrap");
-      const extraAlert = document.getElementById("bkExtraPersonAlert");
+      const adults = parseInt(document.getElementById("bkAdultsCount").value, 10) || 1;
+      const children = parseInt(document.getElementById("bkChildrenCount").value, 10) || 0;
+      const total = adults + children;
 
-      emergencyWrap.style.display = (count === 1) ? "block" : "none";
-      extraAlert.style.display = (count > defaultCapacity) ? "block" : "none";
+      document.getElementById("bkEmergencyWrap").style.display = (total === 1) ? "block" : "none";
+      document.getElementById("bkExtraPersonAlert").style.display = (total > defaultCapacity) ? "block" : "none";
       validateBookingForm();
     }
 
@@ -423,16 +504,25 @@
     }
 
     function validateBookingForm() {
+      if (isRoomSoldOut) {
+        document.getElementById("btnPayNow").disabled = true;
+        document.getElementById("btnPayOnSpot").disabled = true;
+        return false;
+      }
+
       const name = document.getElementById("bkGuestName").value.trim();
-      const count = parseInt(document.getElementById("bkGuestCount").value, 10);
+      const phone = document.getElementById("bkGuestPhone").value.trim();
+      const adults = parseInt(document.getElementById("bkAdultsCount").value, 10) || 1;
+      const children = parseInt(document.getElementById("bkChildrenCount").value, 10) || 0;
+      const total = adults + children;
       const emergency = document.getElementById("bkEmergencyPhone").value.trim();
       const checkIn = document.getElementById("bkCheckIn").value;
       const checkOut = document.getElementById("bkCheckOut").value;
       const agreed = document.getElementById("bkAgreeTC").checked;
 
       const datesValid = checkIn && checkOut && (checkOut > checkIn);
-      const soloValid = (count !== 1) || (emergency.length >= 6);
-      const isValid = name.length >= 2 && datesValid && soloValid && agreed && !!selectedMealPlan;
+      const soloValid = (total !== 1) || (emergency.length >= 6);
+      const isValid = name.length >= 2 && phone.length >= 6 && datesValid && soloValid && agreed && !!selectedMealPlan;
 
       document.getElementById("btnPayNow").disabled = !isValid;
       document.getElementById("btnPayOnSpot").disabled = !isValid;
@@ -442,29 +532,65 @@
       return isValid;
     }
 
-    function openQrPaymentPanel() {
+    async function recordBookingToServer(paymentMethod) {
+      const payload = {
+        guestName: document.getElementById("bkGuestName").value.trim(),
+        phone: document.getElementById("bkGuestPhone").value.trim(),
+        emergencyPhone: document.getElementById("bkEmergencyPhone").value.trim(),
+        roomName: document.getElementById("bkRoomName").textContent.trim(),
+        buildingName: document.getElementById("bkBuildingName").textContent.trim(),
+        adults: parseInt(document.getElementById("bkAdultsCount").value, 10) || 2,
+        children: parseInt(document.getElementById("bkChildrenCount").value, 10) || 0,
+        checkIn: document.getElementById("bkCheckIn").value,
+        checkOut: document.getElementById("bkCheckOut").value,
+        mealPlan: selectedMealPlan,
+        paymentMethod: paymentMethod
+      };
+      try {
+        await fetch("api/bookings.php?action=create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    async function handlePayNowClick() {
       if (!validateBookingForm()) return;
+      await recordBookingToServer("QR Advance");
+      // Gated QR reveal: inject image ONLY after validation + T&C + Pay Now click
+      const slot = document.getElementById("gatedQrImageSlot");
+      slot.innerHTML = `<img src="images/payment/paymentqr.jpeg" alt="Kunja Homestay Payment QR" style="width: 220px; max-width: 100%; height: auto; display: block; border-radius: 8px;">`;
       const panel = document.getElementById("qrPaymentPanel");
       panel.classList.add("open");
       panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function handlePayOnSpotClick() {
+      if (!validateBookingForm()) return;
+      await recordBookingToServer("Pay on Spot");
+      openWhatsAppWithBooking("spot");
     }
 
     function sanitizeText(str) {
       return String(str || "").replace(/[<>]/g, "").trim();
     }
 
-    function sendWhatsAppBooking(mode) {
+    function openWhatsAppWithBooking(mode) {
       if (!validateBookingForm()) return;
 
       const room = sanitizeText(document.getElementById("bkRoomName").textContent);
       const name = sanitizeText(document.getElementById("bkGuestName").value);
-      const count = parseInt(document.getElementById("bkGuestCount").value, 10);
+      const phone = sanitizeText(document.getElementById("bkGuestPhone").value);
+      const adults = parseInt(document.getElementById("bkAdultsCount").value, 10) || 1;
+      const children = parseInt(document.getElementById("bkChildrenCount").value, 10) || 0;
+      const total = adults + children;
       const emergency = sanitizeText(document.getElementById("bkEmergencyPhone").value);
       const checkIn = sanitizeText(document.getElementById("bkCheckIn").value);
       const checkOut = sanitizeText(document.getElementById("bkCheckOut").value);
 
-      const extraNote = (count > defaultCapacity) ? " (Extra person charges applicable)" : "";
-      const soloLine = (count === 1) ? `\n• Emergency Contact (Solo Guest): ${emergency}` : "";
+      const extraNote = (total > defaultCapacity) ? " (Extra person charges applicable)" : "";
+      const soloLine = (total === 1) ? `\n• Emergency Contact (Solo Guest): ${emergency}` : "";
 
       let paymentBlock = "";
       if (mode === "now") {
@@ -478,7 +604,8 @@
 
 • Room: ${room}
 • Guest Name: ${name}
-• Guests Staying: ${count}${extraNote}${soloLine}
+• Phone: ${phone}
+• Guests Staying: ${adults} Adult(s), ${children} Child(ren)${extraNote}${soloLine}
 • Check-in: ${checkIn}
 • Check-out: ${checkOut}
 • Package: ${selectedMealPlan}

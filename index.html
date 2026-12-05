@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261203b">
+  <link rel="stylesheet" href="style.css?v=20261206a">
 
   <!-- JSON-LD Structured Data: LodgingBusiness -->
   <script type="application/ld+json">
@@ -85,6 +85,48 @@
     ]
   }
   </script>
+
+  <!-- FAQPage Structured Data for Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How far is Kunja Homestay from Sonajhuri Haat and Visva-Bharati?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kunja Homestay is located in Bolpur, Santiniketan, just a short, peaceful e-rickshaw (toto) ride away from Sonajhuri Forest, Saturday Haat, and Visva-Bharati University."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Kunja Homestay officially recognized by West Bengal Tourism?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Kunja Homestay is officially recognized by the Department of Tourism, Government of West Bengal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you offer Fooding + Lodging packages and on-premises parking?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! Guests can choose between Lodging Only or Fooding + Lodging packages featuring authentic home-cooked Bengali meals. We also provide free, secure gated parking inside the homestay premises."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the house rules at Kunja Homestay?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Unmarried couples are not allowed. Solo guests must provide one additional emergency contact number. Pets are not allowed inside rooms or the building. Intoxication is prohibited outside the room, and self-cooking is not permitted."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -121,6 +163,7 @@
       <nav class="main-nav" aria-label="Main Navigation">
         <a href="#home">Home</a>
         <a href="#spaces">Our Spaces</a>
+        <a href="fooding.html" style="color: var(--color-terracotta); font-weight: 700;">🍲 Fooding</a>
         <a href="#moments">Joyful Moments</a>
         <a href="#story">Our Story</a>
         <a href="#reviews">Reviews</a>
@@ -262,6 +305,62 @@
         <!-- Two Properties Interactive Showcase -->
         <div class="properties-showcase-grid reveal-on-scroll" id="propertiesShowcase">
           <!-- Rendered dynamically via app.js -->
+        </div>
+
+        <!-- Interactive Stay Picker & Instant Room Filters -->
+        <div class="stay-picker-bar reveal-on-scroll" id="stayPickerBar">
+          <div class="stay-picker-grid">
+            <div class="sp-field">
+              <label for="spCheckIn">Check-In</label>
+              <input type="date" id="spCheckIn" onchange="onStayPickerChange()">
+            </div>
+            <div class="sp-field">
+              <label for="spCheckOut">Check-Out</label>
+              <input type="date" id="spCheckOut" onchange="onStayPickerChange()">
+            </div>
+            <div class="sp-field">
+              <label>Adults</label>
+              <div class="sp-stepper">
+                <button type="button" onclick="stepStayGuests('adults', -1)" aria-label="Decrease adults">−</button>
+                <span id="spAdultsCount">2</span>
+                <button type="button" onclick="stepStayGuests('adults', 1)" aria-label="Increase adults">+</button>
+              </div>
+            </div>
+            <div class="sp-field">
+              <label>Children</label>
+              <div class="sp-stepper">
+                <button type="button" onclick="stepStayGuests('children', -1)" aria-label="Decrease children">−</button>
+                <span id="spChildrenCount">0</span>
+                <button type="button" onclick="stepStayGuests('children', 1)" aria-label="Increase children">+</button>
+              </div>
+            </div>
+            <div class="sp-field">
+              <label for="spWingSelect">Building Wing</label>
+              <select id="spWingSelect" onchange="onStayPickerWingChange(this.value)">
+                <option value="all">All Wings</option>
+                <option value="building-1">Kunja Bati (Main)</option>
+                <option value="building-2">Kunja Homestay (Garden)</option>
+              </select>
+            </div>
+            <div class="sp-field">
+              <label for="spCapacityFilter">Room Type</label>
+              <select id="spCapacityFilter" onchange="onStayPickerFilterChange()">
+                <option value="all">All Capacities</option>
+                <option value="2">2-Bed / Couple</option>
+                <option value="4">4-Bed / Family</option>
+              </select>
+            </div>
+            <div class="sp-field">
+              <label for="spAvailFilter">Availability</label>
+              <select id="spAvailFilter" onchange="onStayPickerFilterChange()">
+                <option value="all">All Rooms</option>
+                <option value="available">Available Now</option>
+              </select>
+            </div>
+          </div>
+          <div id="spExtraGuestNotice" style="display:none; margin-top: 0.75rem; padding: 0.55rem 0.9rem; background: #FFF7ED; border: 1px solid #FDBA74; border-radius: 8px; font-size: 0.84rem; color: #9A3412; font-weight: 600;">
+            ⚠️ Total guests (<span id="spTotalGuestsDisplay">2</span>): Extra-person charges will apply on rooms with 2-person default occupancy.
+          </div>
         </div>
 
         <!-- Property Filter Pill Tabs -->
@@ -901,6 +1000,6 @@
   </div>
 
   <!-- Client Script -->
-  <script src="app.js?v=20261203a"></script>
+  <script src="app.js?v=20261206a"></script>
 </body>
 </html>

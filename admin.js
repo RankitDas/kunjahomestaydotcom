@@ -98,6 +98,7 @@ async function checkAuthStatus() {
       renderAdminsList();
       loadChangeLog();
       loadVisitorAnalytics();
+      loadBookingsAdmin();
       startPresenceHeartbeat();
     }
   } catch (err) {
@@ -794,6 +795,32 @@ function renderPropertiesManager() {
                 </label>
                 <button class="btn btn-outline" style="padding: 0.35rem 0.65rem; font-size: 0.82rem;" onclick="openRoomModal(${pIdx}, ${rIdx})">✏️ Edit Details</button>
               </div>
+            </div>
+
+            <!-- Dual Pricing, Breakdown & Sold-Out Controls -->
+            <div style="margin-top: 0.75rem; padding: 0.85rem; background: var(--color-canvas); border: 1px solid var(--color-border); border-radius: var(--radius-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.6rem;">
+                <strong style="font-size:0.84rem; color:var(--color-forest);">💰 Dual Pricing &amp; Availability</strong>
+                <label class="switch-label" style="margin-bottom:0; font-size:0.82rem;">
+                  <input type="checkbox" class="switch-input" ${room.soldOut ? 'checked' : ''} onchange="toggleRoomSoldOut(${pIdx}, ${rIdx}, this.checked)">
+                  <span style="color:#DC2626; font-weight:700;">Sold Out</span>
+                </label>
+              </div>
+              <div class="grid-2" style="gap:0.6rem; margin-bottom:0.6rem;">
+                <div>
+                  <label style="font-size:0.75rem; font-weight:600; color:var(--color-text-muted); display:block;">Lodging Only Price</label>
+                  <input type="text" class="form-input" id="lodgingPrice-${pIdx}-${rIdx}" value="${room.lodgingPrice || room.nightlyPrice || ''}" style="font-size:0.84rem; padding:0.35rem 0.6rem;">
+                </div>
+                <div>
+                  <label style="font-size:0.75rem; font-weight:600; color:var(--color-text-muted); display:block;">Fooding + Lodging Price</label>
+                  <input type="text" class="form-input" id="foodingPrice-${pIdx}-${rIdx}" value="${room.foodingLodgingPrice || ''}" style="font-size:0.84rem; padding:0.35rem 0.6rem;">
+                </div>
+              </div>
+              <div style="margin-bottom:0.5rem;">
+                <label style="font-size:0.75rem; font-weight:600; color:var(--color-text-muted); display:block;">Price Breakdown &amp; Inclusions Note</label>
+                <textarea class="form-input" id="priceBreakdown-${pIdx}-${rIdx}" rows="2" style="font-size:0.82rem; padding:0.4rem 0.6rem;">${room.priceBreakdown || ''}</textarea>
+              </div>
+              <button type="button" class="btn btn-forest" style="padding:0.35rem 0.8rem; font-size:0.8rem;" onclick="saveRoomDualPricing(${pIdx}, ${rIdx})">💾 Save Room Pricing</button>
             </div>
 
             <!-- Individual Room Slideshow Thumbnails Manager -->
@@ -1721,4 +1748,114 @@ window.loadVisitorAnalytics = async function() {
       }
     }
   } catch (e) {}
+};
+
+
+// --- GLOBAL & PER-ROOM SOLD OUT + DUAL PRICING CONTROLS ---
+window.toggleGlobalSoldOut = async function(isSoldOut) {
+  if (!state.data.siteConfig) state.data.siteConfig = {};
+  state.data.siteConfig.globalSoldOut = !!isSoldOut;
+  await saveAllDataToServer(isSoldOut ? "All rooms marked Sold Out!" : "All rooms reopened for booking!");
+};
+
+window.toggleRoomSoldOut = async function(pIdx, rIdx, isSoldOut) {
+  const room = state.data.properties?.[pIdx]?.rooms?.[rIdx];
+  if (!room) return;
+  room.soldOut = !!isSoldOut;
+  await saveAllDataToServer(`${room.name} marked ${isSoldOut ? 'Sold Out' : 'Available'}.`);
+};
+
+window.saveRoomDualPricing = async function(pIdx, rIdx) {
+  const room = state.data.properties?.[pIdx]?.rooms?.[rIdx];
+  if (!room) return;
+  const lInput = document.getElementById(`lodgingPrice-${pIdx}-${rIdx}`);
+  const fInput = document.getElementById(`foodingPrice-${pIdx}-${rIdx}`);
+  const bInput = document.getElementById(`priceBreakdown-${pIdx}-${rIdx}`);
+  if (lInput) {
+    room.lodgingPrice = lInput.value.trim();
+    room.nightlyPrice = room.lodgingPrice;
+  }
+  if (fInput) room.foodingLodgingPrice = fInput.value.trim();
+  if (bInput) room.priceBreakdown = bInput.value.trim();
+  await saveAllDataToServer(`${room.name} pricing & breakdown saved!`);
+};
+
+// --- GUEST BOOKINGS & CONFIRMATIONS MANAGER ---
+window.loadBookingsAdmin = async function() {
+  const container = document.getElementById("bookingsAdminList");
+  const globalToggle = document.getElementById("globalSoldOutToggle");
+  if (globalToggle && state.data?.siteConfig) {
+    globalToggle.checked = !!state.data.siteConfig.globalSoldOut;
+  }
+  if (!container) return;
+
+  try {
+    const res = await fetch("api/bookings.php?action=list");
+    const json = await res.json();
+    if (!res.ok || !json.success) {
+      container.innerHTML = `<div style="padding:1rem; color:#DC2626;">Failed to load bookings.</div>`;
+      return;
+    }
+
+    const bookings = json.bookings || [];
+    if (bookings.length === 0) {
+      container.innerHTML = `<div style="padding:2rem; text-align:center; color:var(--color-text-muted);">No guest bookings submitted yet.</div>`;
+      return;
+    }
+
+    container.innerHTML = bookings.map(b => {
+      const isConfirmed = b.status === "Confirmed";
+      const isPaid = b.paymentStatus === "PAID";
+      return `
+        <div class="item-row" style="border-left: 4px solid ${isConfirmed ? '#10B981' : '#F59E0B'};">
+          <div class="item-row-header">
+            <div>
+              <strong style="font-size:1.05rem; color:var(--color-forest);">${b.guestName}</strong>
+              <span class="user-pill" style="font-size:0.75rem; margin-left:6px;">${b.id}</span>
+              <span style="font-size:0.78rem; font-weight:700; margin-left:6px; color:${isConfirmed ? '#059669' : '#B45309'};">
+                ${isConfirmed ? '✓ CONFIRMED' : '⏳ PENDING'} (${b.paymentStatus})
+              </span>
+            </div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button class="btn btn-forest" style="padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="confirmBookingStatus('${b.id}', 'PAID')">✓ Confirm PAID</button>
+              <button class="btn btn-outline" style="padding:0.35rem 0.7rem; font-size:0.8rem;" onclick="confirmBookingStatus('${b.id}', 'WILL BE PAID ON SPOT')">🏡 Confirm Spot Pay</button>
+              <a href="api/bookings.php?action=export_txt&id=${encodeURIComponent(b.id)}" class="btn btn-outline" style="padding:0.35rem 0.7rem; font-size:0.8rem; text-decoration:none;">⬇ .txt</a>
+            </div>
+          </div>
+          <div style="font-size:0.86rem; color:var(--color-text-muted); margin-top:0.5rem; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:0.4rem;">
+            <div><strong>Room:</strong> ${b.roomName} (${b.buildingName})</div>
+            <div><strong>Phone:</strong> ${b.phone}${b.emergencyPhone ? ` | Emergency: ${b.emergencyPhone}` : ''}</div>
+            <div><strong>Dates:</strong> ${b.checkIn} → ${b.checkOut}</div>
+            <div><strong>Guests:</strong> ${b.adults} Adult(s), ${b.children} Child(ren)</div>
+            <div><strong>Meal Plan:</strong> ${b.mealPlan}</div>
+            <div><strong>Method:</strong> ${b.paymentMethod}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  } catch (e) {
+    container.innerHTML = `<div style="padding:1rem; color:#DC2626;">Network error loading bookings.</div>`;
+  }
+};
+
+window.confirmBookingStatus = async function(id, paymentStatus) {
+  try {
+    const res = await fetch("api/bookings.php?action=confirm", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": state.csrfToken
+      },
+      body: JSON.stringify({ id, paymentStatus, csrf_token: state.csrfToken })
+    });
+    const json = await res.json();
+    if (res.ok && json.success) {
+      showToast(json.message || "Booking confirmed!");
+      loadBookingsAdmin();
+    } else {
+      showToast(json.error || "Failed to confirm booking.", true);
+    }
+  } catch (e) {
+    showToast("Network error confirming booking.", true);
+  }
 };
