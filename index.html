@@ -163,7 +163,7 @@
       <nav class="main-nav" aria-label="Main Navigation">
         <a href="#home">Home</a>
         <a href="#spaces">Our Spaces</a>
-        <a href="fooding.html" style="color: var(--color-terracotta); font-weight: 700;">🍲 Fooding</a>
+        <a href="fooding.html" style="color: var(--color-terracotta); font-weight: 700;">🍲 Explore AAHAR</a>
         <a href="#moments">Joyful Moments</a>
         <a href="#story">Our Story</a>
         <a href="#reviews">Reviews</a>
@@ -311,12 +311,12 @@
         <div class="stay-picker-bar reveal-on-scroll" id="stayPickerBar">
           <div class="stay-picker-grid">
             <div class="sp-field">
-              <label for="spCheckIn">Check-In</label>
-              <input type="date" id="spCheckIn" onchange="onStayPickerChange()">
+              <label for="spCheckIn">Check-In (60-Day Window)</label>
+              <input type="date" id="spCheckIn" onkeydown="return false" onpaste="return false" onchange="onStayPickerChange()">
             </div>
             <div class="sp-field">
               <label for="spCheckOut">Check-Out</label>
-              <input type="date" id="spCheckOut" onchange="onStayPickerChange()">
+              <input type="date" id="spCheckOut" onkeydown="return false" onpaste="return false" onchange="onStayPickerChange()">
             </div>
             <div class="sp-field">
               <label>Adults</label>

@@ -9,56 +9,80 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261206a">
+  <link rel="stylesheet" href="style.css?v=20261206b">
   <style>
     .booking-page-main {
-      padding: 2.5rem 0 4.5rem;
+      padding: 2.25rem 0 4.5rem;
       background: var(--color-canvas);
       min-height: calc(100vh - 160px);
     }
-    .booking-card {
+    .booking-layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .booking-layout-grid {
+        grid-template-columns: 1.45fr 1fr;
+      }
+    }
+    .booking-card, .summary-card {
       background: #FFFFFF;
       border: 1px solid rgba(198, 146, 73, 0.35);
       border-radius: 20px;
       box-shadow: 0 18px 45px rgba(31, 54, 41, 0.08);
-      padding: clamp(22px, 4vw, 44px);
-      max-width: 820px;
-      margin: 0 auto;
+      padding: clamp(20px, 3.5vw, 36px);
     }
-    .selected-room-banner {
-      background: #FAF7F2;
-      border: 1px solid var(--color-border);
-      border-left: 4px solid var(--color-terracotta);
+    .summary-card {
+      position: sticky;
+      top: 96px;
+    }
+    .summary-room-photo {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
       border-radius: 12px;
-      padding: 1.15rem 1.35rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
+      background: #EFE9DD;
+      display: block;
+    }
+    .summary-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #F3EDE2;
+      font-size: 0.88rem;
+    }
+    .summary-row span:first-child {
+      color: var(--color-text-muted);
+    }
+    .summary-row strong {
+      color: var(--color-forest);
+      text-align: right;
     }
     .booking-form-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.15rem;
-      margin-bottom: 1.25rem;
+      gap: 1.1rem;
+      margin-bottom: 1.15rem;
     }
-    @media (min-width: 640px) {
+    @media (min-width: 600px) {
       .booking-form-grid {
         grid-template-columns: 1fr 1fr;
       }
     }
     .bk-label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--color-forest);
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
     .bk-input {
       width: 100%;
-      padding: 12px 15px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1.5px solid #DDD3C3;
       background: #FAF7F2;
@@ -79,7 +103,7 @@
       border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       display: none;
     }
     .bk-alert-warn {
@@ -91,6 +115,16 @@
       background: #FEF2F2;
       border: 1px solid #FCA5A5;
       color: #991B1B;
+    }
+    .bk-alert-success {
+      background: #ECFDF5;
+      border: 1.5px solid #10B981;
+      color: #065F46;
+      text-align: center;
+      padding: 1.25rem;
+      border-radius: 14px;
+      margin-top: 1.25rem;
+      display: none;
     }
     .meal-plan-grid {
       display: grid;
@@ -127,36 +161,26 @@
       accent-color: var(--color-terracotta);
       cursor: pointer;
     }
-    .price-breakdown-box {
-      background: #F9F5EE;
-      border: 1px solid var(--color-border);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      font-size: 0.86rem;
-      color: var(--color-text-main);
-      margin-bottom: 0.75rem;
-      line-height: 1.55;
-    }
     .tc-box {
       background: #FAF7F2;
       border: 1.5px solid #DDD3C3;
       border-radius: 14px;
-      padding: 1.25rem 1.4rem;
-      margin: 1.5rem 0 1rem;
+      padding: 1.15rem 1.3rem;
+      margin: 1.35rem 0 1rem;
     }
     .tc-box h3 {
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--color-forest);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
     .tc-list {
       margin: 0;
       padding-left: 1.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-      font-size: 0.88rem;
+      gap: 0.45rem;
+      font-size: 0.86rem;
       color: var(--color-text-main);
       line-height: 1.55;
     }
@@ -164,11 +188,11 @@
       display: flex;
       align-items: flex-start;
       gap: 0.65rem;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--color-forest);
       cursor: pointer;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
       padding: 0.75rem 1rem;
       background: #FFF;
       border: 1px solid var(--color-border);
@@ -184,7 +208,7 @@
     .payment-actions-row {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
     @media (min-width: 600px) {
       .payment-actions-row {
@@ -192,16 +216,16 @@
       }
     }
     .btn-pay-action {
-      padding: 14px 20px;
+      padding: 14px 18px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       transition: transform 0.2s, opacity 0.2s, background 0.2s;
     }
     .btn-pay-action:disabled {
@@ -227,8 +251,8 @@
     }
     .qr-payment-panel {
       display: none;
-      margin-top: 1.5rem;
-      padding: 1.5rem;
+      margin-top: 1.35rem;
+      padding: 1.35rem;
       background: #FAF7F2;
       border: 1.5px solid var(--color-terracotta);
       border-radius: 16px;
@@ -241,7 +265,7 @@
 </head>
 <body>
 
-  <!-- Site Header (Cultural Bold Brand Header) -->
+  <!-- Cultural Bold Brand Header -->
   <header class="site-header">
     <div class="container header-container">
       <a href="index.html" class="site-logo">
@@ -250,7 +274,7 @@
         <span class="brand-subtitle">HOMESTAY • BOLPUR, SANTINIKETAN</span>
       </a>
       <div style="display:flex; gap:0.75rem; align-items:center;">
-        <a href="fooding.html" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">🍲 Fooding</a>
+        <a href="fooding.html" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.85rem; color: var(--color-terracotta); border-color: var(--color-terracotta);">🍲 Explore AAHAR</a>
         <a href="index.html#spaces" class="btn btn-outline" style="padding: 0.45rem 1rem; font-size: 0.85rem;">← Back to Rooms</a>
       </div>
     </div>
@@ -258,154 +282,174 @@
 
   <main class="booking-page-main">
     <div class="container">
-      <div class="booking-card">
-        <!-- 1. Selected Room Header -->
-        <div class="selected-room-banner">
-          <div>
-            <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-terracotta);" id="bkBuildingName">KUNJA HOMESTAY</span>
-            <h1 style="font-family: var(--font-serif); font-size: 1.85rem; color: var(--color-forest); margin: 0.15rem 0 0;" id="bkRoomName">Selected Room</h1>
-          </div>
-          <div style="text-align: right;">
-            <span class="room-parking-badge" style="margin-bottom: 4px;">🚗 Free Secure Parking Inside Premises</span>
-            <div style="font-size: 0.82rem; font-weight: 600; color: var(--color-text-muted);">
-              Default Capacity: <strong id="bkDefaultCapText">2 Persons</strong>
-            </div>
-          </div>
-        </div>
+      <div class="booking-layout-grid">
 
-        <!-- Sold Out Guard Alert -->
-        <div id="bkSoldOutBanner" class="bk-alert-box bk-alert-danger">
-          🚫 This room is currently marked <strong>Sold Out</strong>. Please return to the rooms page to select an available room or contact us on WhatsApp.
-        </div>
-
-        <form id="bookingForm" onsubmit="return false;">
-          <!-- 2. Guest Full Name & Phone Number -->
-          <div class="booking-form-grid">
-            <div>
-              <label class="bk-label" for="bkGuestName">Guest Full Name *</label>
-              <input type="text" id="bkGuestName" class="bk-input" placeholder="e.g. Subhojit Sen" required oninput="validateBookingForm()">
-            </div>
-            <div>
-              <label class="bk-label" for="bkGuestPhone">Guest Phone / WhatsApp Number *</label>
-              <input type="tel" id="bkGuestPhone" class="bk-input" placeholder="e.g. +91 90646 29141" required oninput="validateBookingForm()">
-            </div>
+        <!-- LEFT COLUMN: Step-by-Step Booking Form -->
+        <div class="booking-card">
+          <div style="margin-bottom: 1.35rem;">
+            <span class="eyebrow">Step-by-Step Reservation</span>
+            <h1 style="font-family: var(--font-serif); font-size: 1.95rem; color: var(--color-forest); margin: 0.15rem 0 0;">Complete Your Stay Booking</h1>
           </div>
 
-          <!-- 3. Adults & Children -->
-          <div class="booking-form-grid">
-            <div>
-              <label class="bk-label" for="bkAdultsCount">Adults *</label>
-              <select id="bkAdultsCount" class="bk-input" onchange="handleGuestCountChange()">
-                <option value="1">1 Adult</option>
-                <option value="2" selected>2 Adults</option>
-                <option value="3">3 Adults</option>
-                <option value="4">4 Adults</option>
-                <option value="5">5 Adults</option>
-                <option value="6">6 Adults</option>
-              </select>
-            </div>
-            <div>
-              <label class="bk-label" for="bkChildrenCount">Children</label>
-              <select id="bkChildrenCount" class="bk-input" onchange="handleGuestCountChange()">
-                <option value="0" selected>0 Children</option>
-                <option value="1">1 Child</option>
-                <option value="2">2 Children</option>
-                <option value="3">3 Children</option>
-                <option value="4">4 Children</option>
-              </select>
-            </div>
+          <div id="bkSoldOutBanner" class="bk-alert-box bk-alert-danger">
+            🚫 This room is currently marked <strong>Sold Out</strong>. Please return to the rooms page to select an available room.
           </div>
 
-          <!-- Dynamic Solo Stay Emergency Contact -->
-          <div id="bkEmergencyWrap" style="display: none; margin-bottom: 1.25rem;">
-            <label class="bk-label" for="bkEmergencyPhone">Additional Emergency Contact Number (Required for Solo Guest) *</label>
-            <input type="tel" id="bkEmergencyPhone" class="bk-input" placeholder="e.g. +91 98300 00000" oninput="validateBookingForm()">
-          </div>
-
-          <!-- Extra Person Charge Notice -->
-          <div id="bkExtraPersonAlert" class="bk-alert-box bk-alert-warn">
-            ⚠️ Adding an extra person beyond the default room occupancy will incur additional charges.
-          </div>
-
-          <!-- 4. Check-in Date & Check-out Date -->
-          <div class="booking-form-grid">
-            <div>
-              <label class="bk-label" for="bkCheckIn">Check-in Date *</label>
-              <input type="date" id="bkCheckIn" class="bk-input" required onchange="validateBookingForm()">
+          <form id="bookingForm" onsubmit="return false;">
+            <!-- Guest Full Name & 10-Digit Indian Mobile -->
+            <div class="booking-form-grid">
+              <div>
+                <label class="bk-label" for="bkGuestName">Guest Full Name *</label>
+                <input type="text" id="bkGuestName" class="bk-input" placeholder="e.g. Subhojit Sen" required oninput="validateBookingForm()">
+              </div>
+              <div>
+                <label class="bk-label" for="bkGuestPhone">10-Digit Mobile / WhatsApp Number *</label>
+                <input type="tel" id="bkGuestPhone" class="bk-input" placeholder="e.g. 9064629141" maxlength="14" required oninput="validateBookingForm()">
+                <small id="bkPhoneHint" style="font-size: 0.74rem; color: var(--color-text-muted); display: block; margin-top: 3px;">Enter a valid 10-digit Indian mobile number</small>
+              </div>
             </div>
-            <div>
-              <label class="bk-label" for="bkCheckOut">Check-out Date *</label>
-              <input type="date" id="bkCheckOut" class="bk-input" required onchange="validateBookingForm()">
+
+            <!-- Adults & Children -->
+            <div class="booking-form-grid">
+              <div>
+                <label class="bk-label" for="bkAdultsCount">Adults *</label>
+                <select id="bkAdultsCount" class="bk-input" onchange="handleGuestCountChange()">
+                  <option value="1">1 Adult</option>
+                  <option value="2" selected>2 Adults</option>
+                  <option value="3">3 Adults</option>
+                  <option value="4">4 Adults</option>
+                  <option value="5">5 Adults</option>
+                  <option value="6">6 Adults</option>
+                </select>
+              </div>
+              <div>
+                <label class="bk-label" for="bkChildrenCount">Children</label>
+                <select id="bkChildrenCount" class="bk-input" onchange="handleGuestCountChange()">
+                  <option value="0" selected>0 Children</option>
+                  <option value="1">1 Child</option>
+                  <option value="2">2 Children</option>
+                  <option value="3">3 Children</option>
+                  <option value="4">4 Children</option>
+                </select>
+              </div>
             </div>
-          </div>
 
-          <!-- 5. Meal Plan Checkboxes (Mutually Exclusive) + Dynamic Price Breakdown -->
-          <div style="margin-bottom: 1.25rem;">
-            <label class="bk-label">Select Meal Plan *</label>
-            <div class="meal-plan-grid">
-              <label class="meal-option-card" id="mealCardLodging">
-                <div style="display:flex; align-items:center; gap:0.6rem;">
-                  <input type="checkbox" id="mealLodgingOnly" onchange="selectMealPlan('Lodging Only')">
-                  <span>🛏️ Lodging Only</span>
-                </div>
-                <span id="bkLodgingPriceTag" style="font-size:0.85rem; color:var(--color-terracotta); font-weight:700;"></span>
-              </label>
-              <label class="meal-option-card selected" id="mealCardFooding">
-                <div style="display:flex; align-items:center; gap:0.6rem;">
-                  <input type="checkbox" id="mealFoodingLodging" checked onchange="selectMealPlan('Fooding + Lodging')">
-                  <span>🍲 Fooding + Lodging</span>
-                </div>
-                <span id="bkFoodingPriceTag" style="font-size:0.85rem; color:var(--color-terracotta); font-weight:700;"></span>
-              </label>
+            <!-- Dynamic Solo Stay Emergency Contact -->
+            <div id="bkEmergencyWrap" style="display: none; margin-bottom: 1.15rem;">
+              <label class="bk-label" for="bkEmergencyPhone">Additional Emergency Contact Number (Required for Solo Guest) *</label>
+              <input type="tel" id="bkEmergencyPhone" class="bk-input" placeholder="e.g. 9830000000" oninput="validateBookingForm()">
             </div>
-            <div class="price-breakdown-box" id="bkPriceBreakdownBox" style="display:none;">
-              <strong>📋 Tariff &amp; Inclusions Breakdown:</strong>
-              <div id="bkPriceBreakdownText" style="margin-top:4px; color:var(--color-text-muted);"></div>
+
+            <!-- Extra Person Charge Notice -->
+            <div id="bkExtraPersonAlert" class="bk-alert-box bk-alert-warn">
+              ⚠️ Adding an extra person beyond the default room occupancy will incur additional charges.
             </div>
-            <div style="font-size: 0.84rem; color: #9A3412; background: #FFF7ED; padding: 0.55rem 0.85rem; border-radius: 8px; border: 1px solid #FDBA74;">
-              💡 Tip: Select <strong>Fooding + Lodging</strong> to save more and get a better overall package price!
+
+            <!-- Strict 60-Day Calendar Date Picker (No 6-Digit Year Typing) -->
+            <div class="booking-form-grid">
+              <div>
+                <label class="bk-label" for="bkCheckIn">Check-in Date (Next 60 Days) *</label>
+                <input type="date" id="bkCheckIn" class="bk-input" required onkeydown="return false" onpaste="return false" onchange="handleDateChange()">
+              </div>
+              <div>
+                <label class="bk-label" for="bkCheckOut">Check-out Date *</label>
+                <input type="date" id="bkCheckOut" class="bk-input" required onkeydown="return false" onpaste="return false" onchange="handleDateChange()">
+              </div>
             </div>
-          </div>
 
-          <!-- 6. Mandatory Terms & Conditions -->
-          <div class="tc-box">
-            <h3>📜 Mandatory House Rules &amp; Terms &amp; Conditions</h3>
-            <ol class="tc-list">
-              <li><strong>Unmarried couples are not allowed.</strong></li>
-              <li><strong>Single guest policy:</strong> If a single person is staying alone, they must provide <strong>one additional emergency contact number</strong> at the time of booking.</li>
-              <li><strong>Pets policy:</strong> <strong>Pets are not allowed inside the rooms or inside the homestay building.</strong></li>
-              <li><strong>Intoxication policy:</strong> Any type of intoxication (alcohol, smoking, drinking) is strictly prohibited outside the room, in the open garden/lawn, or near the fireplace area.</li>
-              <li><strong>No self-cooking:</strong> Guests are not permitted to cook their own food on the premises.</li>
-            </ol>
-          </div>
+            <!-- Meal Plan Checkboxes -->
+            <div style="margin-bottom: 1.15rem;">
+              <label class="bk-label">Select Meal Plan *</label>
+              <div class="meal-plan-grid">
+                <label class="meal-option-card" id="mealCardLodging">
+                  <div style="display:flex; align-items:center; gap:0.6rem;">
+                    <input type="checkbox" id="mealLodgingOnly" onchange="selectMealPlan('Lodging Only')">
+                    <span>🛏️ Lodging Only</span>
+                  </div>
+                  <span id="bkLodgingPriceTag" style="font-size:0.84rem; color:var(--color-terracotta); font-weight:700;"></span>
+                </label>
+                <label class="meal-option-card selected" id="mealCardFooding">
+                  <div style="display:flex; align-items:center; gap:0.6rem;">
+                    <input type="checkbox" id="mealFoodingLodging" checked onchange="selectMealPlan('Fooding + Lodging')">
+                    <span>🍲 Fooding + Lodging</span>
+                  </div>
+                  <span id="bkFoodingPriceTag" style="font-size:0.84rem; color:var(--color-terracotta); font-weight:700;"></span>
+                </label>
+              </div>
+              <div style="font-size: 0.83rem; color: #9A3412; background: #FFF7ED; padding: 0.55rem 0.85rem; border-radius: 8px; border: 1px solid #FDBA74;">
+                💡 Tip: Select <strong>Fooding + Lodging</strong> to save more &amp; get a better price!
+              </div>
+            </div>
 
-          <label class="tc-agree-label">
-            <input type="checkbox" id="bkAgreeTC" onchange="validateBookingForm()">
-            <span>I have read and agree to all Terms &amp; Conditions of Kunja Homestay.</span>
-          </label>
+            <!-- Mandatory Terms & Conditions -->
+            <div class="tc-box">
+              <h3>📜 Mandatory House Rules &amp; Terms &amp; Conditions</h3>
+              <ol class="tc-list">
+                <li><strong>Unmarried couples are not allowed.</strong></li>
+                <li><strong>Single guest policy:</strong> If a single person is staying alone, they must provide <strong>one additional emergency contact number</strong> while booking.</li>
+                <li><strong>Pets policy:</strong> <strong>Pets are not allowed inside the rooms or inside the homestay building.</strong></li>
+                <li><strong>Intoxication policy:</strong> Any type of intoxication (alcohol, smoking, drinking) is not allowed outside the room, in the open garden/lawn, or near the fireplace.</li>
+                <li><strong>No self-cooking:</strong> Guests cannot cook their own food.</li>
+              </ol>
+            </div>
 
-          <!-- 7. Payment Options -> Log to Backend + Direct WhatsApp -->
-          <div class="payment-actions-row">
-            <button type="button" id="btnPayNow" class="btn-pay-action btn-pay-now" disabled onclick="handlePayNowClick()">
-              💳 Pay Now (Advance via QR)
-            </button>
-            <button type="button" id="btnPayOnSpot" class="btn-pay-action btn-pay-spot" disabled onclick="handlePayOnSpotClick()">
-              🏡 Pay on Spot (At Homestay)
-            </button>
-          </div>
+            <label class="tc-agree-label">
+              <input type="checkbox" id="bkAgreeTC" onchange="validateBookingForm()">
+              <span>I agree to all Terms &amp; Conditions of Kunja Homestay.</span>
+            </label>
 
-          <!-- Gated QR Payment Panel (QR image is injected ONLY after Pay Now click) -->
-          <div id="qrPaymentPanel" class="qr-payment-panel">
-            <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-forest); margin-bottom: 0.35rem;">Scan UPI QR for Advance Payment</h3>
-            <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1rem;">Scan with Google Pay, PhonePe, Paytm, or any UPI app</p>
-            <div id="gatedQrImageSlot" style="background: #FFF; display: inline-block; padding: 12px; border-radius: 12px; border: 1px solid var(--color-border); margin-bottom: 1rem;"></div>
-            <div>
-              <button type="button" class="btn-pay-action btn-pay-now" style="width: 100%; max-width: 440px;" onclick="openWhatsAppWithBooking('now')">
-                📲 Send Booking &amp; Payment Screenshot on WhatsApp →
+            <!-- Payment Options -->
+            <div class="payment-actions-row">
+              <button type="button" id="btnPayNow" class="btn-pay-action btn-pay-now" disabled onclick="handlePayNowClick()">
+                💳 Pay Now (Advance via QR)
+              </button>
+              <button type="button" id="btnPayOnSpot" class="btn-pay-action btn-pay-spot" disabled onclick="handlePayOnSpotClick()">
+                🏡 Pay on Spot (At Homestay)
               </button>
             </div>
+
+            <!-- Gated QR Payment Panel -->
+            <div id="qrPaymentPanel" class="qr-payment-panel">
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--color-forest); margin-bottom: 0.35rem;">Scan UPI QR for Advance Payment</h3>
+              <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1rem;">Scan with Google Pay, PhonePe, Paytm, or any UPI app</p>
+              <div id="gatedQrImageSlot" style="background: #FFF; display: inline-block; padding: 12px; border-radius: 12px; border: 1px solid var(--color-border); margin-bottom: 1rem;"></div>
+              <div>
+                <button type="button" class="btn-pay-action btn-pay-now" style="width: 100%; max-width: 440px;" onclick="completeBookingAndRedirect('now')">
+                  📲 Send Booking &amp; Payment Screenshot on WhatsApp →
+                </button>
+              </div>
+            </div>
+
+            <!-- Post-Payment Confirmation & Auto-Redirect Banner -->
+            <div id="bkRedirectBanner" class="bk-alert-success">
+              <div style="font-size: 1.1rem; font-weight: 800; margin-bottom: 0.35rem;">✅ Payment &amp; Booking Submitted! Returning to Homepage...</div>
+              <p style="font-size: 0.86rem; margin: 0 0 0.85rem;">Your booking details have been sent. Redirecting you to the homepage in a moment.</p>
+              <a href="index.html" class="btn btn-forest" style="text-decoration: none; display: inline-block; padding: 0.55rem 1.25rem; border-radius: 999px;">Go to Homepage Now →</a>
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT COLUMN: Sticky Live Booking Summary Card -->
+        <aside class="summary-card">
+          <img id="sumRoomPhoto" src="images/kunja-34.jpeg" alt="Selected Room" class="summary-room-photo">
+          <span style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-terracotta);" id="bkBuildingName">KUNJA HOMESTAY</span>
+          <h2 style="font-family: var(--font-serif); font-size: 1.55rem; color: var(--color-forest); margin: 0.15rem 0 0.75rem;" id="bkRoomName">Selected Room</h2>
+
+          <div class="room-parking-badge" style="margin-bottom: 0.85rem;">🚗 Free Secure Parking Inside Premises</div>
+
+          <div class="summary-row"><span>Default Capacity</span><strong id="bkDefaultCapText">2 Persons</strong></div>
+          <div class="summary-row"><span>Check-In</span><strong id="sumCheckIn">Select Date</strong></div>
+          <div class="summary-row"><span>Check-Out</span><strong id="sumCheckOut">Select Date</strong></div>
+          <div class="summary-row"><span>Duration</span><strong id="sumNights">0 Nights</strong></div>
+          <div class="summary-row"><span>Guests</span><strong id="sumGuests">2 Adults, 0 Children</strong></div>
+          <div class="summary-row" style="border-bottom: none;"><span>Meal Plan</span><strong id="sumMealPlan">Fooding + Lodging</strong></div>
+
+          <div id="bkPriceBreakdownBox" style="display:none; margin-top: 1rem; background: #FAF7F2; border: 1px solid var(--color-border); border-radius: 10px; padding: 0.85rem; font-size: 0.84rem; line-height: 1.55;">
+            <strong style="color: var(--color-forest); display: block; margin-bottom: 4px;">📋 Price Breakdown &amp; Inclusions:</strong>
+            <div id="bkPriceBreakdownText" style="color: var(--color-text-muted);"></div>
           </div>
-        </form>
+        </aside>
+
       </div>
     </div>
   </main>
@@ -427,7 +471,18 @@
       document.getElementById("bkBuildingName").textContent = building;
       document.getElementById("bkDefaultCapText").textContent = `${defaultCapacity} Persons`;
 
-      // Pre-fill from Stay Picker URL params if provided
+      // Strict 60-day calendar bounds
+      const now = new Date();
+      const todayStr = now.toISOString().split("T")[0];
+      const maxDateStr = new Date(now.getTime() + 60 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+
+      const ciEl = document.getElementById("bkCheckIn");
+      const coEl = document.getElementById("bkCheckOut");
+      ciEl.min = todayStr;
+      ciEl.max = maxDateStr;
+      coEl.min = todayStr;
+      coEl.max = maxDateStr;
+
       const pAdults = parseInt(params.get("adults") || String(defaultCapacity), 10);
       const pChildren = parseInt(params.get("children") || "0", 10);
       const pCheckIn = params.get("checkin") || "";
@@ -435,14 +490,9 @@
 
       document.getElementById("bkAdultsCount").value = String(Math.min(6, Math.max(1, pAdults)));
       document.getElementById("bkChildrenCount").value = String(Math.min(4, Math.max(0, pChildren)));
+      if (pCheckIn && pCheckIn >= todayStr && pCheckIn <= maxDateStr) ciEl.value = pCheckIn;
+      if (pCheckOut && pCheckOut > ciEl.value && pCheckOut <= maxDateStr) coEl.value = pCheckOut;
 
-      const today = new Date().toISOString().split("T")[0];
-      document.getElementById("bkCheckIn").min = today;
-      document.getElementById("bkCheckOut").min = today;
-      if (pCheckIn) document.getElementById("bkCheckIn").value = pCheckIn;
-      if (pCheckOut) document.getElementById("bkCheckOut").value = pCheckOut;
-
-      // Load kunjaData.json to check Sold-Out status & dual pricing
       try {
         const res = await fetch(`kunjaData.json?v=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
@@ -459,6 +509,9 @@
             document.getElementById("bkSoldOutBanner").style.display = "block";
           }
           if (matchedRoom) {
+            if (matchedRoom.images && matchedRoom.images.length > 0) {
+              document.getElementById("sumRoomPhoto").src = matchedRoom.images[0];
+            }
             if (matchedRoom.lodgingPrice) document.getElementById("bkLodgingPriceTag").textContent = matchedRoom.lodgingPrice;
             if (matchedRoom.foodingLodgingPrice) document.getElementById("bkFoodingPriceTag").textContent = matchedRoom.foodingLodgingPrice;
             if (matchedRoom.priceBreakdown) {
@@ -470,7 +523,22 @@
       } catch (e) {}
 
       handleGuestCountChange();
+      updateSummaryCard();
     });
+
+    function handleDateChange() {
+      const ciEl = document.getElementById("bkCheckIn");
+      const coEl = document.getElementById("bkCheckOut");
+      if (ciEl.value) {
+        const nextDay = new Date(ciEl.value);
+        nextDay.setDate(nextDay.getDate() + 1);
+        const minOut = nextDay.toISOString().split("T")[0];
+        coEl.min = minOut;
+        if (coEl.value && coEl.value < minOut) coEl.value = minOut;
+      }
+      updateSummaryCard();
+      validateBookingForm();
+    }
 
     function handleGuestCountChange() {
       const adults = parseInt(document.getElementById("bkAdultsCount").value, 10) || 1;
@@ -479,6 +547,7 @@
 
       document.getElementById("bkEmergencyWrap").style.display = (total === 1) ? "block" : "none";
       document.getElementById("bkExtraPersonAlert").style.display = (total > defaultCapacity) ? "block" : "none";
+      updateSummaryCard();
       validateBookingForm();
     }
 
@@ -500,7 +569,33 @@
         cardL.classList.remove("selected");
         cardF.classList.add("selected");
       }
+      updateSummaryCard();
       validateBookingForm();
+    }
+
+    function updateSummaryCard() {
+      const ci = document.getElementById("bkCheckIn").value;
+      const co = document.getElementById("bkCheckOut").value;
+      const adults = parseInt(document.getElementById("bkAdultsCount").value, 10) || 1;
+      const children = parseInt(document.getElementById("bkChildrenCount").value, 10) || 0;
+
+      document.getElementById("sumCheckIn").textContent = ci || "Select Date";
+      document.getElementById("sumCheckOut").textContent = co || "Select Date";
+      document.getElementById("sumGuests").textContent = `${adults} Adult(s), ${children} Child(ren)`;
+      document.getElementById("sumMealPlan").textContent = selectedMealPlan;
+
+      let nights = 0;
+      if (ci && co && co > ci) {
+        nights = Math.round((new Date(co) - new Date(ci)) / (1000 * 60 * 60 * 24));
+      }
+      document.getElementById("sumNights").textContent = `${nights} Night${nights !== 1 ? 's' : ''}`;
+    }
+
+    function isValidIndianPhone(raw) {
+      const digits = raw.replace(/\D+/g, "");
+      if (digits.length === 10 && /^[6-9]/.test(digits)) return true;
+      if (digits.length === 12 && digits.startsWith("91") && /^[6-9]/.test(digits.slice(2))) return true;
+      return false;
     }
 
     function validateBookingForm() {
@@ -512,6 +607,13 @@
 
       const name = document.getElementById("bkGuestName").value.trim();
       const phone = document.getElementById("bkGuestPhone").value.trim();
+      const phoneValid = isValidIndianPhone(phone);
+      const hint = document.getElementById("bkPhoneHint");
+      if (hint) {
+        hint.style.color = (phone.length > 0 && !phoneValid) ? "#DC2626" : "var(--color-text-muted)";
+        hint.textContent = (phone.length > 0 && !phoneValid) ? "Please enter a valid 10-digit Indian mobile number (starts with 6-9)" : "Enter a valid 10-digit Indian mobile number";
+      }
+
       const adults = parseInt(document.getElementById("bkAdultsCount").value, 10) || 1;
       const children = parseInt(document.getElementById("bkChildrenCount").value, 10) || 0;
       const total = adults + children;
@@ -521,8 +623,8 @@
       const agreed = document.getElementById("bkAgreeTC").checked;
 
       const datesValid = checkIn && checkOut && (checkOut > checkIn);
-      const soloValid = (total !== 1) || (emergency.length >= 6);
-      const isValid = name.length >= 2 && phone.length >= 6 && datesValid && soloValid && agreed && !!selectedMealPlan;
+      const soloValid = (total !== 1) || isValidIndianPhone(emergency);
+      const isValid = name.length >= 2 && phoneValid && datesValid && soloValid && agreed && !!selectedMealPlan;
 
       document.getElementById("btnPayNow").disabled = !isValid;
       document.getElementById("btnPayOnSpot").disabled = !isValid;
@@ -558,7 +660,6 @@
     async function handlePayNowClick() {
       if (!validateBookingForm()) return;
       await recordBookingToServer("QR Advance");
-      // Gated QR reveal: inject image ONLY after validation + T&C + Pay Now click
       const slot = document.getElementById("gatedQrImageSlot");
       slot.innerHTML = `<img src="images/payment/paymentqr.jpeg" alt="Kunja Homestay Payment QR" style="width: 220px; max-width: 100%; height: auto; display: block; border-radius: 8px;">`;
       const panel = document.getElementById("qrPaymentPanel");
@@ -569,14 +670,14 @@
     async function handlePayOnSpotClick() {
       if (!validateBookingForm()) return;
       await recordBookingToServer("Pay on Spot");
-      openWhatsAppWithBooking("spot");
+      completeBookingAndRedirect("spot");
     }
 
     function sanitizeText(str) {
       return String(str || "").replace(/[<>]/g, "").trim();
     }
 
-    function openWhatsAppWithBooking(mode) {
+    function completeBookingAndRedirect(mode) {
       if (!validateBookingForm()) return;
 
       const room = sanitizeText(document.getElementById("bkRoomName").textContent);
@@ -614,6 +715,14 @@ ${paymentBlock}`;
 
       const waUrl = `https://wa.me/${HOMESTAY_WHATSAPP}?text=${encodeURIComponent(msg)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
+
+      // Show confirmation banner & auto-redirect to homepage
+      const banner = document.getElementById("bkRedirectBanner");
+      banner.style.display = "block";
+      banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 3500);
     }
   </script>
 </body>

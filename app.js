@@ -544,9 +544,14 @@ function initStayPicker() {
   const ci = document.getElementById("spCheckIn");
   const co = document.getElementById("spCheckOut");
   if (!ci || !co) return;
-  const today = new Date().toISOString().split("T")[0];
+  const now = new Date();
+  const today = now.toISOString().split("T")[0];
+  const maxDateObj = new Date(now.getTime() + 60 * 24 * 60 * 60 * 1000);
+  const maxDate = maxDateObj.toISOString().split("T")[0];
   ci.min = today;
+  ci.max = maxDate;
   co.min = today;
+  co.max = maxDate;
 }
 
 window.stepStayGuests = function(type, delta) {
